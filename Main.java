@@ -1,24 +1,52 @@
-public class Main
+class Dog {
+    // atribut (knows)
+    private String name;
+    private int energy;
 
-    public static void main(String[] args) {
-        System.out.println(">>> Memulai Sistem Pendataan Produk Toko <<<");
-        System.out.println("Coba kita tambahkan beberapa barang baru ke inventaris ya...\n");
+    // constructor
+    public Dog(String name, int energy) {
+        this.name = name;
+        this.energy = energy;
+    }
 
-        // Membuat beberapa produk sebagai contoh.
-        // Setiap kali kita panggil 'new Product', ID-nya otomatis nambah satu.
-        Product produkSatu = new Product("Buku Tulis Keren", 5000);
-        Product produkDua = new Product("Pensil Ajaib 2B", 2500);
-        Product produkTiga = new Product("Penghapus Super Bersih", 1500);
+    // method (behavior)
+    public void bark() {
+        if (energy > 5) {
+            System.out.println(name + " menggonggong dengan semangat! Woof!");
+        } else if (energy > 0) {
+            System.out.println(name + " menggonggong pelan... woof...");
+        } else {
+            System.out.println(name + " terlalu lelah untuk menggonggong.");
+        }
+    }
 
-        // Sekarang, kita tampilkan detail dari produk yang sudah dibuat.
-        // Perhatikan deh, ID-nya otomatis berurutan.
-        System.out.println("Produk baru berhasil ditambahkan:");
-        System.out.println("1. " + produkSatu);
-        System.out.println("2. " + produkDua);
-        System.out.println("3. " + produkTiga);
+    public void eat(int food) {
+        energy += food;
+        System.out.println(name + " makan dan menambah energi menjadi " + energy);
+    }
 
-        System.out.println("\n----------------------------------------------------");
-        System.out.println("Sip, semua produk sudah terdata dengan ID-nya masing-masing. Sistem berjalan lancar!");
+    public void play(int minutes) {
+        energy -= minutes;
+        if (energy < 0) energy = 0;
+        System.out.println(name + " bermain selama " + minutes + " menit. Energi sekarang: " + energy);
     }
 }
 
+public class Main {
+    public static void main(String[] args) {
+        // membuat array berisi beberapa object Dog
+        Dog[] dogs = {
+            new Dog("Buddy", 10),
+            new Dog("Charlie", 5),
+            new Dog("Rocky", 2)
+        };
+
+        // setiap dog punya perilaku (behavior) berbeda walaupun method-nya sama
+        for (Dog d : dogs) {
+            d.bark();
+            d.play(3);
+            d.bark();
+            System.out.println("-------------------");
+        }
+    }
+}
